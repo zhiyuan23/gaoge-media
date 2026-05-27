@@ -106,6 +106,21 @@ importers:
         specifier: ^4.19.4
         version: 4.22.3
 
+  apps/cms:
+    dependencies:
+      '@gaoge-news/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
+      next:
+        specifier: ^15.3.2
+        version: 15.5.18(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
+      react:
+        specifier: ^19.1.0
+        version: 19.2.6
+      react-dom:
+        specifier: ^19.1.0
+        version: 19.2.6(react@19.2.6)
+
   apps/site:
     dependencies:
       '@gaoge-news/shared-content':

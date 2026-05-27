@@ -1,0 +1,9 @@
+@import 'tailwindcss';
+
+@import '@gaoge-news/ui/src/styles/tokens.css';
+
+body {
+  min-height: 100vh;
+  background: #f8f8f8;
+  color: var(--foreground);
+}
