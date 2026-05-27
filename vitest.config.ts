@@ -1,6 +1,10 @@
 import { defineConfig } from 'vitest/config'
 
 export default defineConfig({
+  esbuild: {
+    jsx: 'automatic',
+    jsxImportSource: 'react',
+  },
   resolve: {
     alias: {
       '@gaoge-news/shared-content': new URL(
@@ -9,6 +13,10 @@ export default defineConfig({
       ).pathname,
       '@gaoge-news/sdk-content-client': new URL(
         './packages/sdk/content-client/src/index.ts',
+        import.meta.url,
+      ).pathname,
+      '@gaoge-news/ui': new URL(
+        './packages/ui/src/index.ts',
         import.meta.url,
       ).pathname,
     },
