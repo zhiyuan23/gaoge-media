@@ -27,4 +27,15 @@ describe('workspace bootstrap', () => {
     expect(workspaceYaml).toContain('packages/*')
     expect(workspaceYaml).toContain('packages/*/*')
   })
+
+  it('documents the three applications in the README', () => {
+    const readmePath = resolve(root, 'README.md')
+    expect(existsSync(readmePath)).toBe(true)
+
+    const readme = readFileSync(readmePath, 'utf8')
+
+    expect(readme).toContain('apps/site')
+    expect(readme).toContain('apps/cms')
+    expect(readme).toContain('apps/api')
+  })
 })
