@@ -27,6 +27,7 @@ export default defineConfig({
       'tests/**/*.test.tsx',
       'apps/**/*.test.ts',
       'apps/**/*.test.tsx',
+      'apps/**/*.e2e-spec.ts',
     ],
     environmentMatchGlobs: [['**/*.test.tsx', 'jsdom']],
     setupFiles: ['./vitest.setup.ts'],
