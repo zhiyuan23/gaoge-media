@@ -3,11 +3,6 @@ import { resolve } from 'node:path'
 
 import { describe, expect, it } from 'vitest'
 
-import {
-  formatAddressSummary,
-  parseDevServerLine,
-} from '../../scripts/dev-launcher.js'
-
 const root = process.cwd()
 
 describe('workspace bootstrap', () => {
@@ -18,7 +13,7 @@ describe('workspace bootstrap', () => {
     const packageJson = JSON.parse(readFileSync(packageJsonPath, 'utf8'))
 
     expect(packageJson.packageManager).toBe('pnpm@10.8.1')
-    expect(packageJson.scripts.dev).toBe('node scripts/dev-launcher.js')
+    expect(packageJson.scripts.dev).toBe('turbo run dev')
     expect(packageJson.scripts.build).toBe('turbo run build')
   })
 
@@ -73,35 +68,5 @@ describe('workspace bootstrap', () => {
 
     expect(sitePackageJson.scripts.dev).toBe('next dev')
     expect(cmsPackageJson.scripts.dev).toBe('next dev --port 3102')
-  })
-
-  it('parses local addresses from turbo dev output', () => {
-    expect(
-      parseDevServerLine(
-        '@gaoge-news/site:dev:    - Local:        http://localhost:3001',
-      ),
-    ).toEqual({
-      app: 'site',
-      url: 'http://localhost:3001',
-    })
-
-    expect(
-      parseDevServerLine('[gaoge-news] api local: http://localhost:3101'),
-    ).toEqual({
-      app: 'api',
-      url: 'http://localhost:3101',
-    })
-  })
-
-  it('formats a stable root-level address summary', () => {
-    expect(
-      formatAddressSummary({
-        api: 'http://localhost:3101',
-        cms: 'http://localhost:3102',
-        site: 'http://localhost:3001',
-      }),
-    ).toBe(
-      'Reader site: http://localhost:3001 | API: http://localhost:3101 | CMS: http://localhost:3102',
-    )
   })
 })
