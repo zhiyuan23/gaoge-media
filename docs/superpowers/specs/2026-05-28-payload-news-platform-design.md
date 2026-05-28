@@ -21,6 +21,8 @@ The design uses Payload as the first-stage CMS foundation. Payload Admin provide
 - First infrastructure shape: Docker Compose for `site`, `cms`, and PostgreSQL on the server; media in OSS.
 - Content scope: media-platform foundation with articles, categories, tags, authors, topics, media, placements, SEO, and preview.
 - Editorial workflow: `admin`, `editor`, `author` roles with `draft`, `review`, and `published` article states.
+- CMS UI: Payload Admin native UI and Payload custom component extension points.
+- Reader-site UI: Tailwind CSS v4 with shadcn/ui-style source primitives, using Radix UI for complex accessible interactions.
 - Existing `apps/api` NestJS bootstrap is not part of the new design and should be removed during implementation.
 
 ## External Basis
@@ -30,8 +32,11 @@ This design was checked against current official Payload documentation on 2026-0
 - Payload can install into an existing Next.js app and provides a code-first admin and API foundation: https://payloadcms.com/docs/getting-started/what-is-payload
 - Payload concepts include the Admin Panel, REST/GraphQL HTTP layer through `@payloadcms/next`, and the server-side Local API: https://payloadcms.com/docs/getting-started/concepts
 - Payload Admin is built with React and Next.js App Router and mounts admin/API routes inside the app route tree: https://payloadcms.com/docs/admin/overview
+- Payload Admin supports custom React components through Payload config, so the CMS can be extended without replacing the whole admin UI: https://payloadcms.com/docs/admin/components
 - Payload installation supports `payload`, `@payloadcms/next`, rich text, image processing, and database adapters: https://payloadcms.com/docs/getting-started/installation
 - Payload officially supports MongoDB, Postgres, and SQLite adapters; Postgres fits this project because the first content model has stable entities and relationships: https://payloadcms.com/docs/database/overview
+- shadcn/ui is treated as a code-distribution approach for building the project's own component library, not as a black-box component package: https://ui.shadcn.com/docs
+- Radix Primitives provide unstyled, accessible interaction primitives with focus management, keyboard navigation, and WAI-ARIA-oriented behavior: https://www.radix-ui.com/primitives/docs
 
 ## System Architecture
 
@@ -57,7 +62,39 @@ packages/shared -> no app/runtime dependencies
 
 `packages/sdk` contains the site-facing client for CMS public content APIs. It builds URLs, applies read tokens or headers when needed, validates responses, normalizes errors, and hides Payload query details from the reader site.
 
-`packages/ui` contains stable React UI primitives shared by the reader site and future custom CMS views. It is not used to rewrite Payload Admin internals in the first phase.
+`packages/ui` contains stable React UI primitives shared by the reader site and future custom CMS views. It provides project-owned component source code, not an external black-box design system. It is not used to rewrite Payload Admin internals in the first phase.
+
+## UI Framework Decisions
+
+The first version uses different UI strategies for CMS and reader-site surfaces because they have different goals.
+
+### CMS UI
+
+`apps/cms` uses Payload Admin as the main CMS interface. Payload already provides the admin shell, collection forms, auth screens, list views, edit views, upload UI, and admin routing. The first phase should customize Payload through its supported extension points: admin branding, CSS variables or global styles, custom field components, collection views, dashboard widgets, and small workflow helpers.
+
+The CMS must not introduce Ant Design, MUI, Mantine, or a parallel shadcn-based admin rewrite in the first phase. Adding a second complete admin UI framework would duplicate Payload's built-in admin layer and slow down the core CMS launch.
+
+Payload custom components may use local React code when a specific editor workflow needs it, but those components should stay narrow and should not become a separate CMS application inside Payload Admin.
+
+### Reader Site UI
+
+`apps/site` uses Tailwind CSS v4 for styling and design tokens. It uses shadcn/ui-style components as source-owned primitives, meaning components are copied into `packages/ui`, reviewed, adapted, and maintained as project code.
+
+Radix UI is the preferred low-level primitive layer for complex accessible interactions such as Dialog, Dropdown Menu, Navigation Menu, Popover, Select, Tabs, Tooltip, and mobile Sheet behavior. The reader site should not call Radix directly from feature pages. Instead, `packages/ui` wraps Radix primitives behind project components such as `Dialog`, `DropdownMenu`, `Tabs`, and `NavigationMenu`.
+
+The reason for Radix is practical: it handles difficult interaction behavior such as focus management, keyboard navigation, ARIA attributes, portals, escape handling, and controlled/uncontrolled state while leaving visual design to Tailwind. This keeps the reader site brandable and avoids the strong default visual language of large component suites.
+
+### `packages/ui` Scope
+
+First-phase `packages/ui` should include only primitives needed by the reader site and any small custom CMS extensions:
+
+- layout and typography helpers
+- Button, Badge, Card, Separator, Skeleton
+- Dialog, Dropdown Menu, Navigation Menu, Popover, Tabs, Tooltip, Sheet
+- Pagination
+- ArticleCard, TopicCard, AuthorCard, PlacementSection
+
+`packages/ui` should not contain full CMS pages, Payload collection forms, article editor replacements, or business workflow state machines.
 
 ## Content Model
 
@@ -237,6 +274,7 @@ First-phase tests cover:
 - SDK URL building, response validation, and error normalization
 - Payload collection config smoke tests
 - access-control rules for author/editor/admin paths
+- UI primitive smoke tests for project-owned `packages/ui` components
 - reader site rendering for homepage, article page, category page, topic page, author page, and preview failure state
 - deployment config validation for required environment variables
 
@@ -269,9 +307,10 @@ The implementation plan should be sequenced as:
 1. Reset workspace shape and documentation to `site + cms`.
 2. Add Payload CMS app with PostgreSQL and OSS-ready media configuration.
 3. Define shared content contracts and SDK.
-4. Build reader site routes against the SDK.
-5. Add preview and publish revalidation.
-6. Add Docker Compose, Nginx template, environment validation, and backup scripts.
-7. Add tests and CI verification.
+4. Establish the Tailwind v4 and project-owned `packages/ui` foundation for the reader site.
+5. Build reader site routes against the SDK.
+6. Add preview and publish revalidation.
+7. Add Docker Compose, Nginx template, environment validation, and backup scripts.
+8. Add tests and CI verification.
 
 Each phase should keep the application runnable and should avoid implementing out-of-scope editorial-suite features.
