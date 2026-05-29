@@ -28,7 +28,7 @@ describe('workspace bootstrap', () => {
     expect(workspaceYaml).toContain('packages/*/*')
   })
 
-  it('documents the three applications in the README', () => {
+  it('documents the two-service Payload architecture in the README', () => {
     const readmePath = resolve(root, 'README.md')
     expect(existsSync(readmePath)).toBe(true)
 
@@ -36,7 +36,25 @@ describe('workspace bootstrap', () => {
 
     expect(readme).toContain('apps/site')
     expect(readme).toContain('apps/cms')
-    expect(readme).toContain('apps/api')
+    expect(readme).toContain('Payload')
+    expect(readme).not.toContain('apps/api')
+    expect(readme).not.toContain('NestJS')
+  })
+
+  it('documents site and cms as the only first-phase apps in AGENTS.md', () => {
+    const agentsPath = resolve(root, 'AGENTS.md')
+    expect(existsSync(agentsPath)).toBe(true)
+
+    const agents = readFileSync(agentsPath, 'utf8')
+
+    expect(agents).toContain('site + cms')
+    expect(agents).toContain('Payload')
+    expect(agents).not.toContain('site + cms + api')
+    expect(agents).not.toContain('NestJS')
+  })
+
+  it('does not keep the removed NestJS API app in the workspace', () => {
+    expect(existsSync(resolve(root, 'apps/api'))).toBe(false)
   })
 
   it('avoids deprecated baseUrl in TypeScript configs', () => {
@@ -49,13 +67,6 @@ describe('workspace bootstrap', () => {
 
       expect(file).not.toContain('"baseUrl"')
     }
-  })
-
-  it('uses a non-tsx-watch API dev entrypoint', () => {
-    const apiPackageJsonPath = resolve(root, 'apps/api/package.json')
-    const apiPackageJson = JSON.parse(readFileSync(apiPackageJsonPath, 'utf8'))
-
-    expect(apiPackageJson.scripts.dev).toBe('pnpm build && PORT=3101 node dist/main.js')
   })
 
   it('uses non-overlapping dev ports for the web apps', () => {

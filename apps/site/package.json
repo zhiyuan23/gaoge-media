@@ -10,6 +10,7 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
+    "@gaoge-news/sdk-content-client": "workspace:*",
     "@gaoge-news/shared-content": "workspace:*",
     "@gaoge-news/ui": "workspace:*",
     "next": "^15.3.2",

@@ -8,7 +8,7 @@ export const Card = ({
 }: HTMLAttributes<HTMLDivElement>) => (
   <div
     className={cn(
-      'rounded-[24px] border border-zinc-200 bg-white shadow-sm',
+      'border-border bg-card text-card-foreground rounded-lg border shadow-sm',
       className,
     )}
     {...props}
@@ -26,10 +26,7 @@ export const CardTitle = ({
   className,
   ...props
 }: HTMLAttributes<HTMLHeadingElement>) => (
-  <h3
-    className={cn('text-lg font-semibold tracking-tight', className)}
-    {...props}
-  />
+  <h3 className={cn('text-lg font-semibold', className)} {...props} />
 )
 
 export const CardContent = ({

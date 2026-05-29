@@ -15,10 +15,8 @@ export default defineConfig({
         './packages/sdk/content-client/src/index.ts',
         import.meta.url,
       ).pathname,
-      '@gaoge-news/ui': new URL(
-        './packages/ui/src/index.ts',
-        import.meta.url,
-      ).pathname,
+      '@gaoge-news/ui': new URL('./packages/ui/src/index.ts', import.meta.url)
+        .pathname,
     },
   },
   test: {

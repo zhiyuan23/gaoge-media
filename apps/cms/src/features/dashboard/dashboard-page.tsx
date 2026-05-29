@@ -16,7 +16,7 @@ export const DashboardPage = () => (
   <main className="mx-auto flex min-h-screen max-w-6xl flex-col gap-10 px-6 py-12">
     <section className="flex items-center justify-between">
       <div className="flex flex-col gap-2">
-        <p className="text-sm uppercase tracking-[0.3em] text-zinc-500">
+        <p className="text-sm tracking-[0.3em] text-zinc-500 uppercase">
           内容后台
         </p>
         <h1 className="text-4xl font-semibold tracking-tight">

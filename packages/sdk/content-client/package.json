@@ -9,6 +9,7 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@gaoge-news/shared-content": "workspace:*"
+    "@gaoge-news/shared-content": "workspace:*",
+    "zod": "^3.24.4"
   }
 }

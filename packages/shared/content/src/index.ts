@@ -1,1 +1,6 @@
-export * from './article.js'
+export * from './article'
+export * from './author'
+export * from './category'
+export * from './common'
+export * from './media'
+export * from './topic'

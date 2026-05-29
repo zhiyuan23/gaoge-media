@@ -8,10 +8,10 @@
 
 - 当前仓库处于 bootstrap 启动阶段
 - 已确认仓库定位为独立产品线，不继续并入 `gaoge` 主仓库
-- 已确认产品结构为 `site + cms + api`
+- 已确认产品结构为 `site + cms`
 - 已确认前端统一采用 React 生态
-- 已确认 `site` 与 `cms` 优先采用 `Next.js`
-- 已确认 `api` 优先采用 `NestJS`
+- 已确认 `site` 与 `cms` 采用 `Next.js`
+- 已确认 `cms` 使用 Payload Admin 与 Payload 内容 API 承载首阶段内容管理和内容服务
 - 已确认 UI 基础层优先采用 `shadcn/ui + Tailwind CSS v4`
 - 当前文档侧已存在首轮命名、架构与 bootstrap 计划，后续实现应优先服从这些结论
 
@@ -41,12 +41,12 @@
 
 - `apps/site`
 - `apps/cms`
-- `apps/api`
 
 规则：
 
 - 应用之间不能互相直接依赖
-- `site` 与 `cms` 只能依赖 `packages/*` 与 `apps/api` 暴露的网络接口，不能直接引用 `api` 内部实现
+- `site` 只能依赖 `packages/*` 与 `apps/cms` 暴露的公开 HTTP 接口，不能直接引用 `cms` 内部实现
+- `cms` 内部可以使用 Payload Local API、集合配置、hooks 和访问控制，但这些实现不能被 `site` 直接导入
 - 应用内部私有实现不要反向沉淀到共享包，除非已经形成稳定复用能力
 
 ### `packages/`
@@ -91,15 +91,16 @@ shared -> 无应用依赖
 
 补充说明：
 
-- `apps/site` 与 `apps/cms` 通过 HTTP / RPC / SDK 访问 `apps/api`
-- `apps/api` 可以依赖 `packages/shared/*`，但不能依赖 `site`、`cms` 或 `packages/ui/*`
+- `apps/site` 通过 HTTP / SDK 访问 `apps/cms` 暴露的 Payload public / preview API
+- `apps/cms` 可以依赖 `packages/shared/*`，但不能依赖 `site` 或 `packages/ui/*` 来实现核心 Payload 集合
+- `packages/ui/*` 可服务读者站点和少量 Payload 自定义组件，但不用于重写 Payload Admin
 
 禁止行为：
 
 - `packages/*` 依赖 `apps/*`
 - `apps/site` 横向依赖 `apps/cms`
 - `apps/cms` 横向依赖 `apps/site`
-- 在 `packages/shared/*` 中写 React、Next.js、NestJS 运行时耦合代码
+- 在 `packages/shared/*` 中写 React、Next.js、Payload、数据库或 Node 请求处理耦合代码
 
 ## 命名约定
 
@@ -116,8 +117,7 @@ shared -> 无应用依赖
 当前默认方向：
 
 - `apps/site`：`Next.js + React`
-- `apps/cms`：`Next.js + React`
-- `apps/api`：`NestJS`
+- `apps/cms`：`Next.js + Payload`
 - `packages/ui`：`shadcn/ui` 风格基础层
 - 样式体系：`Tailwind CSS v4`
 - 类型与校验：`TypeScript + zod`
@@ -125,6 +125,7 @@ shared -> 无应用依赖
 规则：
 
 - 不要为了与旧仓库统一而把 `site` 或 `cms` 改回 Vue
+- 不要在首阶段重新引入独立 API 服务
 - 不要在未明确决策前引入第二套主要 UI 组件体系与 `shadcn/ui` 并行扩散
 - 不要在 bootstrap 阶段过早抽象多主题、多租户、多品牌架构
 
@@ -148,7 +149,8 @@ AI 修改代码时应遵循现有配置，不要手写另一套格式风格。
 在 bootstrap 阶段，优先实现这些能力：
 
 - monorepo 根工具链
-- `site / cms / api` 最小可运行骨架
+- `site / cms` 最小可运行骨架
+- Payload Admin、Payload collections、公开内容 API 和预览 API 骨架
 - `shared / sdk / ui` 最小共享骨架
 - 基础测试、类型检查、构建和 CI
 
@@ -186,7 +188,8 @@ AI 修改代码时应遵循现有配置，不要手写另一套格式风格。
 2. 不要改动无关目录来“顺手统一”
 3. 不要把临时假设写死成长期架构
 4. 不要在 bootstrap 阶段伪造完整媒体业务结构
-5. 不要把 `site`、`cms`、`api` 的职责混写在同一应用里
+5. 不要把 `site` 与 `cms` 的职责混写在同一应用里
+6. 不要让 `site` 直接连接 PostgreSQL 或导入 Payload 配置
 
 ## 文档更新规则
 

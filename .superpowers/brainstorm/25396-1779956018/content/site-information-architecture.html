@@ -1,0 +1,52 @@
+<h2>资讯网站第一版信息架构</h2>
+<p class="subtitle">以通用资讯平台为底座，不把内容气质写死到某个品牌。</p>
+
+<div class="mockup">
+  <div class="mockup-header">apps/site - Reader Site</div>
+  <div class="mockup-body">
+    <div class="mock-nav">首页 / 栏目 / 专题 / 作者 / RSS</div>
+    <div
+      style="
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 14px;
+        margin-top: 14px;
+      "
+    >
+      <div class="mock-content">
+        <h3>首页</h3>
+        <p>焦点图、最新文章、编辑精选、专题入口、栏目区块</p>
+      </div>
+      <div class="mock-sidebar">
+        <h3>推荐位</h3>
+        <p>由 Payload placements 控制，不写死在页面</p>
+      </div>
+    </div>
+    <div
+      style="
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        margin-top: 14px;
+      "
+    >
+      <div class="placeholder">
+        /articles/[slug]<br />文章详情、SEO、相关推荐
+      </div>
+      <div class="placeholder">/categories/[slug]<br />栏目列表、分页</div>
+      <div class="placeholder">/topics/[slug]<br />专题聚合、排序文章</div>
+    </div>
+    <div
+      style="
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        margin-top: 12px;
+      "
+    >
+      <div class="placeholder">/authors/[slug]<br />作者档案</div>
+      <div class="placeholder">/preview<br />签名预览未发布内容</div>
+      <div class="placeholder">/sitemap.xml /rss.xml<br />SEO 与订阅</div>
+    </div>
+  </div>
+</div>

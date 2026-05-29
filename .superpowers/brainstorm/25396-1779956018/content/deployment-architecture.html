@@ -1,0 +1,48 @@
+<h2>第一版部署与运行架构</h2>
+<p class="subtitle">
+  面向阿里云轻量应用服务器：应用和 Postgres 自托管，媒体走 OSS。
+</p>
+
+<div class="mockup">
+  <div class="mockup-header">Production Runtime</div>
+  <div class="mockup-body">
+    <div class="mock-nav">Nginx / HTTPS / Domains</div>
+    <div
+      style="
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+        margin-top: 14px;
+      "
+    >
+      <div class="mock-content">
+        <h3>site container</h3>
+        <p>Next.js reader site</p>
+        <p>ISR / cache / SEO / preview route</p>
+      </div>
+      <div class="mock-content">
+        <h3>cms container</h3>
+        <p>Next.js + Payload Admin</p>
+        <p>REST API / auth / collections / hooks</p>
+      </div>
+    </div>
+    <div
+      style="
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+        margin-top: 14px;
+      "
+    >
+      <div class="placeholder">
+        Postgres container<br />daily backup + restore drill
+      </div>
+      <div class="placeholder">
+        Aliyun OSS<br />media uploads, public image delivery
+      </div>
+    </div>
+    <div class="placeholder" style="margin-top: 14px">
+      CI: lint / typecheck / test / build before deploy
+    </div>
+  </div>
+</div>

@@ -1,0 +1,66 @@
+<h2>CMS + 资讯站架构路线</h2>
+<p class="subtitle">
+  请看三种可落地路线。当前推荐 A：两服务，Payload 作为内容后台和内容 API。
+</p>
+
+<div class="cards">
+  <div class="card" data-choice="a" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div class="mockup">
+        <div class="mockup-header">A. 两服务 Payload 核心</div>
+        <div class="mockup-body">
+          <div class="mock-nav">apps/site - 读者站点</div>
+          <div style="display: flex; gap: 12px; margin: 12px 0">
+            <div class="mock-content" style="flex: 1">
+              Next.js 页面、SEO、缓存、预览入口
+            </div>
+            <div class="mock-sidebar" style="width: 38%">
+              Payload REST / Local SDK
+            </div>
+          </div>
+          <div class="placeholder">apps/cms - Payload Admin + API</div>
+          <div class="placeholder">Postgres on ECS + Aliyun OSS</div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>A. 推荐：站点与 CMS 分离</h3>
+      <p>上线速度、部署隔离、安全边界、后续自研后台扩展之间最平衡。</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="b" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div class="mockup">
+        <div class="mockup-header">B. 单 Next 应用</div>
+        <div class="mockup-body">
+          <div class="mock-nav">apps/web</div>
+          <div class="placeholder">读者站点 /admin /api 全在一个进程</div>
+          <div class="placeholder">Postgres + OSS</div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>B. 最简单：单体 Next + Payload</h3>
+      <p>开发最快，但读者站点和后台耦合，缓存、安全、部署回滚会互相影响。</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="c" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div class="mockup">
+        <div class="mockup-header">C. 三服务网关</div>
+        <div class="mockup-body">
+          <div class="mock-nav">site</div>
+          <div class="placeholder">NestJS API 网关 / 业务聚合</div>
+          <div class="placeholder">cms - Payload Admin</div>
+          <div class="placeholder">Postgres + OSS</div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>C. 最可扩展：保留独立 API</h3>
+      <p>适合后续多端和复杂业务，但第一版会增加大量非必要集成成本。</p>
+    </div>
+  </div>
+</div>
